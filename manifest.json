@@ -1,0 +1,24 @@
+{
+  "name": "Nuvio Torrent Provider Boilerplate",
+  "version": "0.1.0",
+  "description": "Starter for authorized torrent sources using Nuvio native playback",
+  "author": "Your Name",
+  "scrapers": [
+    {
+      "id": "authorized-torrent-demo",
+      "name": "Authorized Torrent Demo",
+      "description": "Demonstrates Nuvio torrent stream metadata",
+      "version": "0.1.0",
+      "author": "Your Name",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/authorized-torrent-demo.js",
+      "enabled": true,
+      "limited": true,
+      "contentLanguage": [
+        "en"
+      ]
+    }
+  ]
+}
