@@ -1,38 +1,32 @@
-# Nuvio Torrent Provider Boilerplate
+# Nuvio Public-Domain Movie Provider
 
-Minimal learning starter for a Nuvio JavaScript provider returning **authorized**
-BitTorrent sources to Nuvio's native playback path.
+Dynamic Nuvio movie provider that uses the requested TMDB ID to search Internet
+Archive for playable MP4, M4V, or MOV files explicitly marked with a Creative
+Commons public-domain license.
 
 ## What it does
-- Demonstrates the manifest and `getStreams(tmdbId, mediaType, season, episode)` interface.
-- Returns `infoHash` and optional `fileIdx`.
-- Leaves torrent downloading, peer discovery, buffering and playback to Nuvio's native engine.
+- Resolves the movie title from TMDB, then searches Internet Archive using that title.
+- Returns matching direct HTTPS video URLs so Nuvio can play them without torrent setup.
+- Restricts results to the Public Domain Mark 1.0 and CC0 1.0 licenses; items without
+  an explicit matching license are excluded.
 
 ## Setup
-1. Replace `DEMO_TMDB_ID` and `DEMO_INFO_HASH` in `providers/authorized-torrent-demo.js`.
-2. Use a legally distributable test torrent and verify that its swarm is active.
-3. Set `DEMO_FILE_INDEX` only after inspecting the torrent's file list.
-4. Host the repository on GitHub.
-5. Add the raw `manifest.json` URL in Nuvio Plugins, refresh, and enable the provider.
-6. Search for the matching TMDB title.
+1. Host the repository on GitHub.
+2. Add the raw `manifest.json` URL in Nuvio Plugins, refresh, and enable the provider.
+3. Open a movie with a TMDB ID; matching public-domain Internet Archive sources are listed.
 
 ## Architecture
-Nuvio title ID -> provider `getStreams()` -> `{ infoHash, fileIdx }` -> Nuvio native torrent engine -> playback-aware download -> local HTTP range stream -> Nuvio player.
+Nuvio TMDB movie ID -> TMDB title -> public-domain Internet Archive search -> direct HTTPS video URL -> Nuvio player.
 
 ## Debugging
 - Repository should show one provider, not zero.
 - Provider must be enabled and support the media type.
-- TMDB ID must match exactly.
-- Info hash must be 40 hexadecimal characters, not a magnet URL.
-- A torrent with no seeders may not complete.
-- Confirm the selected file is a video, not subtitles or sample files.
-- The installed Nuvio build must include native torrent playback.
+- The movie must resolve through TMDB and have a matching Internet Archive item.
+- The item's indexed and fetched metadata must contain a supported public-domain license URL.
+- Only direct MP4, M4V, and MOV files are returned.
+- Internet Archive availability and direct playback depend on the item's files and network.
 
 ## Study links
-- Nuvio Engine: https://github.com/NuvioMedia/nuvio-engine
 - NuvioTV: https://github.com/NuvioMedia/NuvioTV
-- libtorrent add-torrent API: https://libtorrent.org/reference-Add_Torrent.html
-- libtorrent streaming scheduling: https://libtorrent.org/streaming.html
-- libtorrent session API: https://libtorrent.org/reference-Session.html
-
-Nuvio Engine is under active development; check its current API before coding against it.
+- Internet Archive Advanced Search: https://archive.org/advancedsearch.php
+- Internet Archive Metadata API: https://archive.org/developers/md_read.html

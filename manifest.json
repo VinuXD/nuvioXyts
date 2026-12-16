@@ -1,19 +1,19 @@
 {
   "name": "nuvioXyts",
-  "version": "0.1.0",
-  "description": "Starter for torrent sources using Nuvio native playback",
+  "version": "0.2.0",
+  "description": "Finds public-domain movie files by TMDB title",
   "author": "VinuXD",
   "scrapers": [
     {
-      "id": "authorized-torrent-demo",
-      "name": "Authorized Torrent Demo",
-      "description": "Demonstrates Nuvio torrent stream metadata",
-      "version": "0.1.0",
+      "id": "public-domain-movies",
+      "name": "Public Domain Movies",
+      "description": "Searches Internet Archive for explicitly public-domain movie files",
+      "version": "0.2.0",
       "author": "VinuXD",
       "supportedTypes": [
         "movie"
       ],
-      "filename": "providers/authorized-torrent-demo.js",
+      "filename": "providers/public-domain-movies.js",
       "enabled": true,
       "limited": true,
       "contentLanguage": [
