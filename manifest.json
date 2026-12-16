@@ -1,15 +1,15 @@
 {
-  "name": "Nuvio Torrent Provider Boilerplate",
+  "name": "nuvioXyts",
   "version": "0.1.0",
-  "description": "Starter for authorized torrent sources using Nuvio native playback",
-  "author": "Your Name",
+  "description": "Starter for torrent sources using Nuvio native playback",
+  "author": "VinuXD",
   "scrapers": [
     {
       "id": "authorized-torrent-demo",
       "name": "Authorized Torrent Demo",
       "description": "Demonstrates Nuvio torrent stream metadata",
       "version": "0.1.0",
-      "author": "Your Name",
+      "author": "VinuXD",
       "supportedTypes": [
         "movie"
       ],
