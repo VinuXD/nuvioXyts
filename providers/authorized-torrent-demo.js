@@ -2,7 +2,7 @@
 // Use only torrents you own or are authorized to access.
 // Nuvio's native engine handles the torrent session and playback.
 
-var DEMO_TMDB_ID = "c17c42852cbe10d406cf8a60352943e6";
+var DEMO_TMDB_ID = "1402181";
 var DEMO_INFO_HASH = "3a85853639bd2216ab0b61ca990cf146f8a3c947";
 var DEMO_FILE_INDEX = 0; // Set only after inspecting the torrent file list.
 
